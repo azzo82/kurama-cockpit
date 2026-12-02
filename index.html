@@ -2754,7 +2754,14 @@
       <!-- Left: Self-Updating Daily To-Do List + 30/60/90 Min Auto-Booking Timer -->
       <div class="card" id="secToday">
         <div class="card-header">
-          <h2>📅 Deine Tages-To-Do-Liste (Abgestimmt auf deinen Stundenplan)</h2>
+          <div>
+            <h2>🦊 Kuramas Tagesbefehl (Dein intensiver Lernplan)</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px;">
+              <span id="phaseModeBadge" class="auto-book-pill" style="background:rgba(249,115,22,0.18); color:#fdba74; border:1px solid rgba(249,115,22,0.45);">🔥 2-Boss-Sprint bis 21.12. (ProWi + BuB)</span>
+              <span id="weeklyTargetPill" class="auto-book-pill" style="background:rgba(56,189,248,0.15); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35);">🎯 20,0 h / Woche</span>
+              <button id="weekendModeBtn" onclick="toggleWeekendMode()" style="padding:3px 9px; font-size:0.73rem; border-color:rgba(234,179,8,0.5); color:#fde047;" title="Umschalten zwischen 4,5h am Wochenende gesamt (20h/Woche) oder 4–4,5h pro Wochenendtag (24h/Woche)">💼 WE: 4,5h gesamt ⇄</button>
+            </div>
+          </div>
           <div class="date-nav">
             <button onclick="changeDay(-1)">◀ Gestern</button>
             <button class="btn-accent" onclick="goToday()">Heute</button>
@@ -2767,7 +2774,7 @@
             <div class="date-str" id="currentDateLabel">Montag, 26. Oktober 2026</div>
             <div class="focus-str" id="dailyFocusLabel">Tages-Fokus wird geladen...</div>
           </div>
-          <button onclick="regenerateDayTodos()" title="Passt die heutigen Aufgaben neu an deinen Stundenplan & offene Themen an">🔄 Neu anpassen</button>
+          <button onclick="regenerateDayTodos()" title="Lädt Kuramas aktuelle Tagesbefehle für diesen Tag neu">🔄 Neu laden</button>
         </div>
 
         <div class="todo-list" id="todoListContainer"></div>
@@ -2775,9 +2782,12 @@
         <div class="add-todo-row">
           <select id="newTodoCourse"></select>
           <select id="newTodoDuration">
+            <option value="15">15 Min.</option>
             <option value="30">30 Min.</option>
+            <option value="45">45 Min.</option>
             <option value="60" selected>60 Min.</option>
             <option value="90">90 Min.</option>
+            <option value="120">120 Min.</option>
           </select>
           <input type="text" id="newTodoText" placeholder="Eigenes To-Do für Ahmad hinzufügen..." onkeydown="if(event.key==='Enter') addCustomTodo()" />
           <button class="btn-primary" onclick="addCustomTodo()">+ Hinzufügen</button>
@@ -2917,10 +2927,10 @@
           <div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
               <h2 id="calendarHeaderTitle" style="margin:0;">🗓️ Kalender — Apple & Samsung Style</h2>
-              <span class="auto-book-pill" style="background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid rgba(56,189,248,0.35);">⚡ 4h-Power-Lernplan aktiv</span>
+              <span id="calendarPlanBadge" class="auto-book-pill" style="background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid rgba(56,189,248,0.35);">🦊 Kurama-Kommandoplan aktiv (20,0 h/Woche)</span>
             </div>
             <span style="font-size:0.82rem; color:var(--text-muted);">
-              Vorlesungen, 4h-Lernblöcke & Klausurfristen im Überblick · <strong>Klick auf jeden Tag öffnet sofort die Detail-Agenda</strong>
+              Deine echten Lernfenster (inkl. Mi-Wechsel A/B & Fr ohne Präsenz-VL), Vorlesungen & Fristen · <strong>Klick auf jeden Tag öffnet sofort die Detail-Agenda</strong>
             </span>
           </div>
 
@@ -2976,61 +2986,43 @@
           </div>
 
           <div class="moodle-radar-grid">
-            <!-- 1. Königstermin Prog 10 ECTS -->
-            <div class="radar-card urgent">
+            <!-- 1. HEUTE DBS Abnahme -->
+            <div class="radar-card dbs" onclick="jumpToDate('2026-12-02')" style="cursor:pointer;">
               <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#fca5a5;">🔥 ProWi 10-ECTS Zulassungstestat</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Strohmeier · Hörsaal M2.03 · Königsmeilenstein!</div>
+                <div style="font-weight:800; font-size:0.88rem; color:#d8b4fe;">💾 DBS Aufgabe 3 Einzelabnahme</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Kolonko · Labor M2.03 · Skript & 6 Fragen bereit!</div>
+              </div>
+              <span class="radar-date-badge badge-dbs">02.12.2026 (14:00)</span>
+            </div>
+
+            <!-- 2. IMPIS Assignment 6 (Item 3) -->
+            <div class="radar-card urgent" onclick="jumpToDate('2026-12-07')" style="cursor:pointer;">
+              <div>
+                <div style="font-weight:800; font-size:0.88rem; color:#86efac;">📊 IMPIS Item 3 / Assignment 6 (15 Pkt.)</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Gruppe 21 · PDF fertig in Kurama_Ablage — nur hochladen!</div>
+              </div>
+              <span class="radar-date-badge badge-urgent">Frist: 07.12.2026</span>
+            </div>
+
+            <!-- 3. Königstermin Prog 10 ECTS -->
+            <div class="radar-card urgent" onclick="jumpToDate('2026-12-21')" style="cursor:pointer;">
+              <div>
+                <div style="font-weight:800; font-size:0.88rem; color:#fca5a5;">🔥 ProWi 10-ECTS Ersatzprüfung (Live-Coding)</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Strohmeier · 60 Min. LiveCoding 1+2 · Königstermin!</div>
               </div>
               <span class="radar-date-badge badge-urgent">21.12.2026 (09:00)</span>
             </div>
 
-            <!-- 2. IMPIS Assignment 1 -->
-            <div class="radar-card sap">
+            <!-- 4. BuB Drittversuch -->
+            <div class="radar-card urgent" onclick="jumpToDate('2027-01-18')" style="cursor:pointer;">
               <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#86efac;">📝 IMPIS Assignment 1 (15 Pkt.)</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Gruppe 21 · ES Fundamentals PDF-Abgabe Moodle</div>
+                <div style="font-weight:800; font-size:0.88rem; color:#fdba74;">🚨 BuB Buchführung — DRITTVERSUCH!</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Übelhör · Zirbelnuss Part 1 & 2 + T-Konten täglich sichern!</div>
               </div>
-              <span class="radar-date-badge badge-sap">Ende Nov. 2026</span>
+              <span class="radar-date-badge badge-urgent">Höchste Prio!</span>
             </div>
 
-            <!-- 3. IMPIS SAP Fiori Case Studies -->
-            <div class="radar-card sap">
-              <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#86efac;">💻 IMPIS Fiori Case Studies (SD & MM)</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Gruppe 21 · SAP Fiori s31.gb.ucc.cit.tum.de</div>
-              </div>
-              <span class="radar-date-badge badge-sap">Ende Nov. 2026</span>
-            </div>
-
-            <!-- 4. DBS Praxissemester-Abgabe -->
-            <div class="radar-card dbs">
-              <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#d8b4fe;">💾 DBS SQL-Praktikum (Gruppe 05)</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Kolonko · db_setup.sql & dml_setup.sql fertig!</div>
-              </div>
-              <span class="radar-date-badge badge-dbs">Praktikum WS26</span>
-            </div>
-
-            <!-- 5. DIA Praktikum Fitnessstudio -->
-            <div class="radar-card">
-              <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#7dd3fc;">🏋️ DIA Praktikum Fitnessstudio</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Predeschly · KDM/LDM Datenmodellierung</div>
-              </div>
-              <span class="radar-date-badge badge-norm">Praktikum WS26</span>
-            </div>
-
-            <!-- 6. IMPIS Assignment 6 (15 Pkt.) -->
-            <div class="radar-card sap">
-              <div>
-                <div style="font-weight:800; font-size:0.88rem; color:#86efac;">📊 IMPIS Assignment 6 (15 Pkt.)</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Vorgehensmodelle (Agile, Waterfall, Activate)</div>
-              </div>
-              <span class="radar-date-badge badge-sap">Anfang Dez. 2026</span>
-            </div>
-
-            <!-- 7. IMPIS Assignment 7 (15 Pkt.) -->
+            <!-- 5. IMPIS Assignment 7 (15 Pkt.) -->
             <div class="radar-card sap">
               <div>
                 <div style="font-weight:800; font-size:0.88rem; color:#86efac;">📈 IMPIS Assignment 7 (15 Pkt.)</div>
@@ -3039,13 +3031,31 @@
               <span class="radar-date-badge badge-sap">Mitte Dez. 2026</span>
             </div>
 
-            <!-- 8. IMPIS Customizing 8a/8b (20 Pkt.) -->
+            <!-- 6. IMPIS Customizing 8a/8b (20 Pkt.) -->
             <div class="radar-card sap">
               <div>
                 <div style="font-weight:800; font-size:0.88rem; color:#86efac;">⚙️ IMPIS Customizing FI & MM (20 Pkt.)</div>
                 <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">SAP GUI Desktop-Client Konfiguration</div>
               </div>
               <span class="radar-date-badge badge-sap">Anfang Jan. 2027</span>
+            </div>
+
+            <!-- 7. DIA Praktikum Fitnessstudio -->
+            <div class="radar-card">
+              <div>
+                <div style="font-weight:800; font-size:0.88rem; color:#7dd3fc;">🏋️ DIA Praktikum Fitnessstudio</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Prof. Predeschly / Kolonko · KDM/LDM Datenmodellierung</div>
+              </div>
+              <span class="radar-date-badge badge-norm">Praktikum WS26</span>
+            </div>
+
+            <!-- 8. Start Prüfungsphase -->
+            <div class="radar-card" onclick="jumpToDate('2027-01-18')" style="cursor:pointer;">
+              <div>
+                <div style="font-weight:800; font-size:0.88rem; color:#fde047;">🎓 Start schriftliche Prüfungsphase</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Alle 9 Module (50 ECTS) · Voller Klausur-Modus ab 22.12.!</div>
+              </div>
+              <span class="radar-date-badge badge-norm">Ab 18.01.2027</span>
             </div>
           </div>
         </div>
@@ -3160,12 +3170,13 @@
     <div class="card" id="secWeekPlan" style="margin-bottom: 24px;">
       <div class="card-header">
         <div>
-          <h2 id="weekHeaderTitle">🗓️ Dein angepasster Wochen-Lernplan — Kalenderwoche</h2>
-          <span style="font-size:0.82rem; color:var(--text-muted);">
-            Maßgeschneidert auf deinen echten THA-Stundenplan: Nutzt deinen freien <strong>Montagnachmittag (ab 11:15)</strong> & <strong>Donnerstagvormittag (bis 14:00)</strong> für <strong>ProWi (10 ECTS) & BuB</strong> und entlastet deinen langen <strong>Mittwoch (08:00–18:50)</strong>!
+          <h2 id="weekHeaderTitle">🗓️ Dein persönlicher Kurama-Wochenplan — Kalenderwoche</h2>
+          <span id="weekPlanSubtitle" style="font-size:0.82rem; color:var(--text-muted);">
+            Exakt auf deine Zeiten gespeichert: <strong>Mo 12:00–17:30 (4,5h)</strong> · <strong>Di 16–18 &amp; 21–22 (3h)</strong> · <strong>Mi Wechsel A/B (16–18 / 21–23, 2h)</strong> · <strong>Do ab 18/20 (2h)</strong> · <strong>Fr bis 12 &amp; ab 16:30 (4h, keine Präsenz-VL)</strong> · <strong>WE 4,5h (bzw. 4–4,5h/Tag)</strong>!
           </span>
         </div>
         <div class="date-nav">
+          <button id="weekPlanWeToggle" onclick="toggleWeekendMode()" style="border-color:rgba(234,179,8,0.5); color:#fde047;">💼 WE: 4,5h gesamt ⇄</button>
           <button onclick="changeDay(-7)">◀ Vorherige Woche</button>
           <button class="btn-accent" onclick="goToday()">Aktuelle Woche</button>
           <button onclick="changeDay(7)">Nächste Woche ▶</button>
@@ -5051,17 +5062,22 @@ Gegeben:
 
     const STORAGE_KEY = 'tha_lernplan_state_v3';
     const DEVICE_NOTIFIED_KEY = 'tha_kurama_notified_v1';
-    const CURRENT_SCHEDULE_VERSION = 2;
+    const CURRENT_SCHEDULE_VERSION = 3;
     const DEFAULT_SEED_STATE = {
       completedTopics: {},
-      studiedMinutes: { prowi: 248, bub: 80, klr: 40, dbs: 60, dia: 60 },
+      studiedMinutes: { prowi: 458, bub: 80, klr: 40, dbs: 60, dia: 60 },
       weeklyLogs: {
         '2026-W45': { prowi: 38, bub: 20, klr: 40 },
         '2026-W46': { prowi: 90 },
         '2026-W47': { dbs: 60, bub: 60, dia: 60 },
-        '2026-W48': { prowi: 120 }
+        '2026-W48': { prowi: 270 },
+        '2026-W49': { prowi: 60 }
       },
       timeline: [
+        { id: 'timer-1796040474480-d9zc', ts: '2026-11-30T13:08:18.796Z', dateISO: '2026-11-30', courseId: 'prowi', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
+        { id: 'timer-1795703266362-v4yo', ts: '2026-11-26T14:57:46.765Z', dateISO: '2026-11-26', courseId: 'prowi', minutes: 30, label: 'Fokus-Timer abgeschlossen (30 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
+        { id: 'timer-1795698950286-6u3u', ts: '2026-11-26T14:16:31.772Z', dateISO: '2026-11-26', courseId: 'prowi', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
+        { id: 'timer-1795612869978-oxzh', ts: '2026-11-25T14:27:22.231Z', dateISO: '2026-11-25', courseId: 'prowi', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
         { id: 'timer-1795446565691-d3sc', ts: '2026-11-23T16:10:02.882Z', dateISO: '2026-11-23', courseId: 'prowi', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
         { id: 'timer-1795439933671-y7nb', ts: '2026-11-23T14:19:02.898Z', dateISO: '2026-11-23', courseId: 'prowi', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. ProWi (10 ECTS) — automatisch gebucht ✅)' },
         { id: 'timer-1794925702352-oudq', ts: '2026-11-18T10:59:03.679Z', dateISO: '2026-11-17', courseId: 'dia', minutes: 60, label: 'Fokus-Timer abgeschlossen (60 Min. DIA — automatisch gebucht ✅)' },
@@ -5079,8 +5095,9 @@ Gegeben:
         'klr-01-grundlagen': { readAt: '2026-11-03T12:05:01.551Z', minutes: 20 },
         'klr-02-kostenartenrechnung': { readAt: '2026-11-03T13:40:49.485Z', minutes: 20 }
       },
-      timerClearedAt: 1795450202929,
-      scheduleVersion: 2
+      timerClearedAt: 1796044098825,
+      weekendMode: 'combined',
+      scheduleVersion: 0
     };
     let state = loadState();
     let selectedDate = getTodayISO();
@@ -5152,6 +5169,7 @@ Gegeben:
       s.customMoodleUrls = s.customMoodleUrls || {};
       s.activeTimer = s.activeTimer || null;
       s.timerClearedAt = s.timerClearedAt || 0;
+      s.weekendMode = s.weekendMode === 'per_day' ? 'per_day' : 'combined';
       s.scheduleVersion = s.scheduleVersion || 0;
       return s;
     }
@@ -5255,6 +5273,9 @@ Gegeben:
       merged.readSummaries = { ...remoteS.readSummaries, ...localS.readSummaries };
       merged.readFolienScripts = { ...(remoteS.readFolienScripts || {}), ...(localS.readFolienScripts || {}) };
       merged.customMoodleUrls = { ...remoteS.customMoodleUrls, ...localS.customMoodleUrls };
+      merged.weekendMode = (localS.updatedAt || 0) >= (remoteS.updatedAt || 0)
+        ? (localS.weekendMode || remoteS.weekendMode || 'combined')
+        : (remoteS.weekendMode || localS.weekendMode || 'combined');
       merged.scheduleVersion = Math.max(localS.scheduleVersion || 0, remoteS.scheduleVersion || 0);
 
       // Merge customSummaries + customSummaryMeta keeping newest timestamp per summaryKey
@@ -5571,92 +5592,397 @@ Gegeben:
       document.getElementById('currentVWStat').textContent = isCompact ? `VW ${vw}` : `VW ${vw} (KW ${kw})`;
     }
 
-    // Dynamic Schedule Generator — Tailored 100% to Ahmad's Real THA WiSe 26/27 Timetable!
+    // =========================================================================
+    // KURAMA COMMAND SCHEDULE ENGINE — Ahmad's Exact Intensive Study Windows
+    // Mo 12:00-17:30 (4.5h) | Di 16-18 & 21-22 (3h) | Mi A/B (16-18 / 21-23, 2h)
+    // Do 18-20 / 20-22 (2h) | Fr bis 12 & ab 16:30 (4h) | WE 4.5h (or 4-4.5h/day)
+    // =========================================================================
+    const KURAMA_FIXED_DEADLINES = {
+      '2026-12-02': [
+        {
+          badge: '💾 14:00 DBS Abnahme',
+          title: '💾 DBS Aufgabe 3 Einzelabnahme (Prof. Kolonko)',
+          sub: '14:00 Uhr · Labor M2.03 · Fertiges SQL-Skript & 6 Kolonko-Fragen in Kurama_Ablage/04_DBS/Praktikum_Gruppe05/',
+          color: '#a855f7',
+          tag: 'ABNAHME'
+        }
+      ],
+      '2026-12-07': [
+        {
+          badge: '📊 IMPIS Item 3 Frist',
+          title: '📊 IMPIS Learning Item 3 / Assignment 6 Abgabe (15 Pkt.)',
+          sub: 'Gruppe 21 · K.O.-Portfolio! Fertiges PDF in Kurama_Ablage/05_ImpIS/ in Moodle hochladen',
+          color: '#22c55e',
+          tag: 'FRIST'
+        }
+      ],
+      '2026-12-21': [
+        {
+          badge: '🔥 09:00 ProWi Live-Coding',
+          title: '🔥 10-ECTS Ersatzprüfung Praktikum — ProWi (Prof. Strohmeier)',
+          sub: '09:00 Uhr · 60 Min. LiveCoding 1 + 2 · 1 A4-Seite Regeln (ohne Klammern/Semikolons!)',
+          color: '#ef4444',
+          tag: 'KÖNIGSTERMIN'
+        }
+      ],
+      '2027-01-18': [
+        {
+          badge: '🎓 Prüfungsphase Start',
+          title: '🎓 Start schriftliche Prüfungsphase WiSe 26/27',
+          sub: 'Alle 9 Module (50 ECTS) inkl. BuB Drittversuch — Du bist bereit!',
+          color: '#f59e0b',
+          tag: 'KLAUSURPHASE'
+        }
+      ]
+    };
+
+    // Concrete Kurama Missions for the current sprint week (synced with FORTSCHRITT.md & SESSION_STAND.md)
+    const KURAMA_DAILY_MISSIONS = {
+      '2026-12-02': [
+        { cid: 'bub', dur: 60, timeRange: '16:00–17:00', title: 'BuB (DRITTVERSUCH): Schreinerei Zirbelnuss Part 1 — Block 2 (Fälle 4–6 + T-Konten)', label: '16:00–17:00 • Drittversuch-Fokus (60 Min.)' },
+        { cid: 'prowi', dur: 45, timeRange: '17:00–17:45', title: 'ProWi (RASENGAN): for-Schleifen Mini-Training (alle 3 Schleifen-Typen 100 % verstehen)', label: '17:00–17:45 • 10-ECTS Sprint (45 Min.)' },
+        { cid: 'impis', dur: 15, timeRange: '17:45–18:00', title: 'IMPIS Gruppe 21: Fertiges PDF (Item 3 / Assignment 6) schicken & abstimmen (Frist Mo 07.12.!)', label: '17:45–18:00 • Portfolio-Orga (15 Min.)' }
+      ],
+      '2026-12-03': [
+        { cid: 'prowi', dur: 90, timeRange: '18:00–19:30 (alt. 20:00–21:30)', title: 'ProWi (RASENGAN): Live-Coding 1 Aufgabe 2c (Milestone-Test, letzte 6 Pkt. ➡️ 22/22!)', label: '18:00–19:30 / 20:00–21:30 • 10-ECTS Coding (90 Min.)' },
+        { cid: 'pem', dur: 30, timeRange: '19:30–20:00 (alt. 21:30–22:00)', title: 'PEM: Heutige Vorlesung (M1.02) kurz zusammenfassen & sichern', label: '19:30–20:00 / 21:30–22:00 • Kurz-Review (30 Min.)' }
+      ],
+      '2026-12-04': [
+        { cid: 'prowi', dur: 90, timeRange: '10:00–11:30', title: 'ProWi (RASENGAN): 22-Punkte-Zwillings-Drill zu Aufgabe 2 (100 % ohne Vorsagen!)', label: '10:00–11:30 • Vormittags-Power (90 Min.)' },
+        { cid: 'impis', dur: 30, timeRange: '11:30–12:00', title: 'IMPIS Assignment 6 (Item 3): Finale Prüfung & Moodle-Abgabe vorbereiten (Frist Mo 07.12.!)', label: '11:30–12:00 • Frist sichern (30 Min.)' },
+        { cid: 'bub', dur: 60, timeRange: '16:30–17:30', title: 'BuB (DRITTVERSUCH): Schreinerei Zirbelnuss Part 1 — Block 3 (Fälle 7–9 + T-Konten)', label: '16:30–17:30 • Drittversuch-Training (60 Min.)' },
+        { cid: 'se', dur: 60, timeRange: '17:30–18:30', title: 'SE-WI3 & IT-Recht: Freitags-Vorlesungen im Selbststudium (Skripte & Übung) nachholen', label: '17:30–18:30 • Freitags-Ersatz (60 Min.)' }
+      ],
+      '2026-12-05': {
+        combined: [
+          { cid: 'prowi', dur: 60, timeRange: 'Nach Arbeit (Block 1)', title: 'ProWi (RASENGAN): Live-Coding 1 Aufgabe 3 — Project & OptimizedList (Verkettete Liste)', label: '60 Min. • 10-ECTS Code-Drill' },
+          { cid: 'bub', dur: 30, timeRange: 'Nach Arbeit (Block 2)', title: 'BuB (DRITTVERSUCH): Zirbelnuss Part 1 — Block 4 (Fälle 10–12 ➡️ Part 1 komplett!)', label: '30 Min. • Part 1 Abschluss' }
+        ],
+        per_day: [
+          { cid: 'prowi', dur: 90, timeRange: 'Block 1 (90m)', title: 'ProWi (RASENGAN): Live-Coding 1 Aufgabe 3 — Project & OptimizedList komplett bauen', label: '90 Min. • 10-ECTS Intensiv' },
+          { cid: 'bub', dur: 60, timeRange: 'Block 2 (60m)', title: 'BuB (DRITTVERSUCH): Zirbelnuss Part 1 — Block 4 (Fälle 10–12 + T-Konten Abschluss!)', label: '60 Min. • Part 1 komplett' },
+          { cid: 'dbs', dur: 45, timeRange: 'Block 3 (45m)', title: 'DBS: SQL GROUP BY, HAVING & Normalisierung (1NF–BCNF) üben', label: '45 Min. • SQL-Training' },
+          { cid: 'klr', dur: 45, timeRange: 'Block 4 (45m)', title: 'KLR: Deckungsbeitragsrechnung & Plankosten-Übung nachrechnen', label: '45 Min. • KLR-Rechnen' }
+        ]
+      },
+      '2026-12-06': {
+        combined: [
+          { cid: 'prowi', dur: 90, timeRange: 'Sonntag Block 1', title: 'ProWi (RASENGAN): Live-Coding 2 Bausteine — RoundCalculator (anonyme Klasse) & ProductImpl (Comparable)', label: '90 Min. • LiveCoding 2 Start' },
+          { cid: 'bub', dur: 60, timeRange: 'Sonntag Block 2', title: 'BuB (DRITTVERSUCH): Start Schreinerei Zirbelnuss Part 2 (Anlagenverkauf & Skonto + T-Konten)', label: '60 Min. • Part 2 Start' },
+          { cid: 'impis', dur: 30, timeRange: 'Sonntag Block 3', title: 'IMPIS & Wochen-Check: Assignment 6 heute spätestens in Moodle hochladen! (Frist morgen 07.12.)', label: '30 Min. • Abgabe-Check' }
+        ],
+        per_day: [
+          { cid: 'prowi', dur: 120, timeRange: 'Sonntag Block 1 (2h)', title: 'ProWi (RASENGAN): Live-Coding 2 — RoundCalculator, ProductImpl & WareHouseImpl (Map + Iterable)', label: '120 Min. • LiveCoding 2 Power' },
+          { cid: 'bub', dur: 90, timeRange: 'Sonntag Block 2 (1,5h)', title: 'BuB (DRITTVERSUCH): Schreinerei Zirbelnuss Part 2 (Fälle 1–6 + T-Konten)', label: '90 Min. • Drittversuch-Fokus' },
+          { cid: 'impis', dur: 30, timeRange: 'Sonntag Block 3 (30m)', title: 'IMPIS Assignment 6 heute sicher in Moodle hochladen! (Frist Mo 07.12.)', label: '30 Min. • Frist-Check' },
+          { cid: 'dia', dur: 30, timeRange: 'Sonntag Block 4 (30m)', title: 'DIA: KDM/LDM & Data-Warehouse-Grundlagen wiederholen', label: '30 Min. • DIA-Warmhalten' }
+        ]
+      },
+      '2026-12-07': [
+        { cid: 'prowi', dur: 90, timeRange: '12:00–13:30', title: 'ProWi (RASENGAN): WareHouseImpl (Map<Product, Integer> & Iterable) komplett ohne Vorlage', label: '12:00–13:30 • 10-ECTS Block 1 (90 Min.)' },
+        { cid: 'bub', dur: 90, timeRange: '14:00–15:30', title: 'BuB (DRITTVERSUCH): Schreinerei Zirbelnuss Part 2 weiter + T-Konten & Abschluss', label: '14:00–15:30 • Drittversuch (90 Min.)' },
+        { cid: 'prowi', dur: 90, timeRange: '16:00–17:30', title: 'ProWi (RASENGAN): Erste echte 60-Min.-Live-Coding-Simulation auf Zeit + Auswertung!', label: '16:00–17:30 • 10-ECTS Block 2 (90 Min.)' }
+      ]
+    };
+
+    function isShortWednesday(dateISO) {
+      // Anchored on Wed 2026-12-02 = Woche A (Uni bis 15:30 -> Lernen 16:00-18:00)
+      // Wed 2026-12-09 = Woche B (Uni bis 17:20 -> Lernen 21:00-23:00)
+      const cur = new Date(dateISO + 'T12:00:00');
+      const dow = cur.getDay() || 7; // 1=Mo..7=So
+      const wed = new Date(cur);
+      wed.setDate(cur.getDate() + (3 - dow));
+      const ref = new Date('2026-12-02T12:00:00');
+      const diffWeeks = Math.round((wed - ref) / (7 * 86400000));
+      return ((diffWeeks % 2) + 2) % 2 === 0;
+    }
+
+    function getWeeklyTargetMinutes() {
+      // Mo 270 + Di 180 + Mi 120 + Do 120 + Fr 240 = 930m (15.5h)
+      // Weekend combined: Sa 90 + So 180 = 270m (4.5h) => 1200m (20.0h/week)
+      // Weekend per_day:  Sa 240 + So 270 = 510m (8.5h) => 1440m (24.0h/week)
+      return state.weekendMode === 'per_day' ? 1440 : 1200;
+    }
+
+    function formatHoursDE(minutes) {
+      return (minutes / 60).toFixed(1).replace('.', ',');
+    }
+
+    function updatePlanModeBadges() {
+      const isPerDay = state.weekendMode === 'per_day';
+      const wkHrs = formatHoursDE(getWeeklyTargetMinutes());
+      const btnText = isPerDay ? '🔥 WE: 4–4,5h/Tag (24h) ⇄' : '💼 WE: 4,5h gesamt (20h) ⇄';
+      const weBtn1 = document.getElementById('weekendModeBtn');
+      const weBtn2 = document.getElementById('weekPlanWeToggle');
+      if (weBtn1) weBtn1.textContent = btnText;
+      if (weBtn2) weBtn2.textContent = btnText;
+
+      const targetPill = document.getElementById('weeklyTargetPill');
+      if (targetPill) targetPill.textContent = `🎯 ${wkHrs} h / Woche`;
+
+      const calBadge = document.getElementById('calendarPlanBadge');
+      if (calBadge) calBadge.textContent = `🦊 Kurama-Kommandoplan aktiv (${wkHrs} h/Woche)`;
+
+      const phaseBadge = document.getElementById('phaseModeBadge');
+      if (phaseBadge) {
+        const isPhase1 = selectedDate <= '2026-12-21';
+        phaseBadge.textContent = isPhase1
+          ? '🔥 2-Boss-Sprint bis 21.12. (ProWi 10 ECTS + BuB Drittversuch)'
+          : '🎓 Klausurenphase-Modus (Alle 9 Module ab 18.01.)';
+      }
+    }
+
+    function toggleWeekendMode() {
+      state.weekendMode = state.weekendMode === 'per_day' ? 'combined' : 'per_day';
+      // Refresh unchecked auto-todos on Saturdays & Sundays so new weekend hours appear immediately
+      Object.keys(state.dailyTodos || {}).forEach(dateKey => {
+        const d = new Date(dateKey + 'T12:00:00');
+        const dow = d.getDay();
+        const list = state.dailyTodos[dateKey];
+        if ((dow === 0 || dow === 6) && Array.isArray(list) && list.every(t => !t.done && !String(t.id || '').includes('-custom-'))) {
+          delete state.dailyTodos[dateKey];
+        }
+      });
+      saveState();
+      refreshAllViews();
+      const modeLabel = state.weekendMode === 'per_day'
+        ? '🔥 Wochenend-Power aktiv: Sa 4,0h + So 4,5h → 24,0 h/Woche!'
+        : '💼 Wochenend-Kombi aktiv: Sa 1,5h + So 3,0h (= 4,5h WE) → 20,0 h/Woche!';
+      if (typeof showKuramaToast === 'function') {
+        showKuramaToast('🦊 Wochenend-Lernzeit umgestellt', modeLabel, 'secToday');
+      }
+    }
+
+    // Dynamic Schedule Generator — Tailored 100% to Ahmad's Exact Saved Study Windows!
     function getDynamicScheduleForDate(dateISO) {
       const d = new Date(dateISO + 'T12:00:00');
       const dow = d.getDay();
       const weekNum = getISOWeekNumber(d);
       const vw = getCurrentVorlesungswoche(dateISO);
+      const isPhase1 = dateISO <= '2026-12-21';
+      const shortWed = isShortWednesday(dateISO);
+      const isPerDayWE = state.weekendMode === 'per_day';
 
-      // Pick weakest course dynamically for Sunday's flexible booster slot
-      const weakestCourse = [...COURSES]
-        .filter(c => c.id !== 'dia' && c.id !== 'bub')
-        .sort((a, b) => (getCourseProgressPct(a) - (a.ects === 10 ? 12 : 0)) - (getCourseProgressPct(b) - (b.ects === 10 ? 12 : 0)))[0] || COURSES[4];
-
-      // Exact plan per weekday aligned with free windows in Ahmad's Stundenplan:
-      const timetableAlignedPlan = {
+      const phase1Plan = {
         1: {
-          campusInfo: '🏫 Uni 08:00–11:15 (IMPIS M1.02) • 🌟 Frei ab 11:15!',
-          mode: 'Freier Montagnachmittag: IMPIS-Review + 90m ProWi (10 ECTS) + BuB',
+          campusInfo: '🏫 Uni 08:00–11:15 (IMPIS) • ⚡ Lernfenster: 12:00–17:30 (4,5h netto)',
+          windowShort: '12:00–17:30',
+          mode: 'Montags-Power (4,5h): 90m ProWi + 90m BuB + 90m ProWi (inkl. 2×30m Pause)',
           slots: [
-            { cid: 'impis', dur: 30, taskKind: 'lecture_recap', label: 'Vorlesungs-Nachbereitung (30 Min.)' },
-            { cid: 'prowi', dur: 90, taskKind: 'deep_work', label: '10-ECTS Intensiv-Block (90 Min. ab 13:00)' },
-            { cid: 'bub', dur: 60, taskKind: 'self_study', label: '2.-Sem. Eigenstudium & Buchungssätze (60 Min.)' }
+            { cid: 'prowi', dur: 90, timeRange: '12:00–13:30', taskKind: 'deep_work', label: '12:00–13:30 • RASENGAN Block 1 (90 Min.)' },
+            { cid: 'bub', dur: 90, timeRange: '14:00–15:30', taskKind: 'self_study', label: '14:00–15:30 • BuB Drittversuch & T-Konten (90 Min.)' },
+            { cid: 'prowi', dur: 90, timeRange: '16:00–17:30', taskKind: 'exam_drill', label: '16:00–17:30 • RASENGAN Block 2 Drills/JUnit (90 Min.)' }
           ]
         },
         2: {
-          campusInfo: '🏫 Uni 08:45–15:30 (IT-Mgmt & KLR M1.02) • Frei ab 15:30',
-          mode: 'Nachmittags-Fokus ab 16:00: Heutige VL sichern + DIA Eigenstudium',
+          campusInfo: '🏫 Uni 08:45–15:30 (ITMR/KLR) • ⚡ Lernfenster: 16:00–18:00 & 21:00–22:00 (3,0h)',
+          windowShort: '16–18 & 21–22',
+          mode: 'Dienstags-Takt (3,0h): 16–18 ProWi + KLR • 21–22 BuB Abend-Routine',
           slots: [
-            { cid: 'itmr', dur: 30, taskKind: 'lecture_recap', label: 'Heutige IT-Management VL Zusammenfassung (30 Min.)' },
-            { cid: 'klr', dur: 30, taskKind: 'lecture_recap', label: 'Heutige KLR-Vorlesung & Übung nachrechnen (30 Min.)' },
-            { cid: 'dia', dur: 60, taskKind: 'self_study', label: '2.-Sem. Eigenstudium Datenanalyse (60 Min.)' }
+            { cid: 'prowi', dur: 60, timeRange: '16:00–17:00', taskKind: 'deep_work', label: '16:00–17:00 • RASENGAN Code-Training (60 Min.)' },
+            { cid: 'klr', dur: 60, timeRange: '17:00–18:00', taskKind: 'lecture_recap', label: '17:00–18:00 • Heutige KLR-Übung & Rechenweg (60 Min.)' },
+            { cid: 'bub', dur: 60, timeRange: '21:00–22:00', taskKind: 'self_study', label: '21:00–22:00 • BuB Drittversuch Abend-Routine (60 Min.)' }
           ]
         },
-        3: {
-          campusInfo: '🔥 Langer Uni-Tag 08:00–18:50 (PEM + DBS VL & Übung M2.03)',
-          mode: 'Schon-Modus nach 18:50 Uhr: Nur leichtes Zusammenfassungs-Review!',
-          slots: [
-            { cid: 'dbs', dur: 30, taskKind: 'lecture_recap', label: 'Leichtes Abend-Review: DBS-Zusammenfassung & SQL sichern (30 Min.)' },
-            { cid: 'pem', dur: 30, taskKind: 'lecture_recap', label: 'Kurz-Check: Heutige PEM-Vorlesung Zusammenfassung (30 Min.)' }
-          ]
-        },
+        3: shortWed
+          ? {
+              campusInfo: '🔁 Mi-Woche A: Uni bis 15:30 • ⚡ Lernfenster: 16:00–18:00 (2,0h)',
+              windowShort: 'Mi-A: 16:00–18:00',
+              mode: 'Kurzer Mittwoch (2,0h ab 16:00): 60m BuB + 60m ProWi/Fristen',
+              slots: [
+                { cid: 'bub', dur: 60, timeRange: '16:00–17:00', taskKind: 'self_study', label: '16:00–17:00 • BuB Drittversuch & T-Konten (60 Min.)' },
+                { cid: 'prowi', dur: 60, timeRange: '17:00–18:00', taskKind: 'deep_work', label: '17:00–18:00 • RASENGAN Kurz-Mission (60 Min.)' }
+              ]
+            }
+          : {
+              campusInfo: '🔁 Mi-Woche B: Uni bis 17:20 • ⚡ Lernfenster: 21:00–23:00 (2,0h)',
+              windowShort: 'Mi-B: 21:00–23:00',
+              mode: 'Langer Mittwoch (2,0h ab 21:00): 60m ProWi Spät-Drill + 60m BuB',
+              slots: [
+                { cid: 'prowi', dur: 60, timeRange: '21:00–22:00', taskKind: 'deep_work', label: '21:00–22:00 • RASENGAN Spät-Drill (60 Min.)' },
+                { cid: 'bub', dur: 60, timeRange: '22:00–23:00', taskKind: 'self_study', label: '22:00–23:00 • BuB Drittversuch Spät-Check (60 Min.)' }
+              ]
+            },
         4: {
-          campusInfo: '🌟 Vormittag FREI bis 14:00! • 🏫 Uni 14:00–17:10 (PEM M1.02)',
-          mode: 'Gold-Vormittag (09:30–12:30): 90m ProWi + 60m BuB • Abends 30m PEM',
+          campusInfo: '🏫 Uni 14:00–17:10 (PEM) • ⚡ Lernfenster: 18:00–20:00 (oder 20:00–22:00, 2,0h)',
+          windowShort: '18–20 / 20–22',
+          mode: 'Donnerstags-Block (2,0h ab 18:00/20:00): 90m ProWi + 30m PEM-Review',
           slots: [
-            { cid: 'prowi', dur: 90, taskKind: 'deep_work', label: 'Vormittags-Fokus vor der Uni: 10-ECTS Coding (90 Min.)' },
-            { cid: 'bub', dur: 60, taskKind: 'self_study', label: 'Vormittags-Block: BuB Klausurtraining (60 Min.)' },
-            { cid: 'pem', dur: 30, taskKind: 'lecture_recap', label: 'Nach 17:10: Heutige PEM-Zusammenfassung lesen (30 Min.)' }
+            { cid: 'prowi', dur: 90, timeRange: '18:00–19:30 (alt. 20:00–21:30)', taskKind: 'deep_work', label: '18:00–19:30 / 20:00–21:30 • RASENGAN Mission (90 Min.)' },
+            { cid: 'pem', dur: 30, timeRange: '19:30–20:00 (alt. 21:30–22:00)', taskKind: 'lecture_recap', label: '19:30–20:00 / 21:30–22:00 • Heutige PEM-VL sichern (30 Min.)' }
           ]
         },
         5: {
-          campusInfo: '🏫 Uni 09:45–17:10 (IT-Recht + 2× SE in M1.01 / W3.02)',
-          mode: 'Kompakter Freitags-Abschluss: Heutige IT-Recht & SE Vorlesungen sichern',
+          campusInfo: '🏠 Keine Präsenz-VL! • ⚡ Lernfenster: bis 12:00 (2h) & ab 16:30 (2h) = 4,0h',
+          windowShort: 'bis 12 & ab 16:30',
+          mode: 'Freitags-Double (4,0h): 10–12 ProWi + IMPIS • 16:30–18:30 BuB + SE/IT-Recht',
           slots: [
-            { cid: 'itmr', dur: 30, taskKind: 'lecture_recap', label: 'Heutige IT-Recht VL Zusammenfassung & BGB/DSGVO (30 Min.)' },
-            { cid: 'se', dur: 60, taskKind: 'lecture_recap', label: 'Heutige Software-Engineering VL & Übung nachbereiten (60 Min.)' }
+            { cid: 'prowi', dur: 90, timeRange: '10:00–11:30', taskKind: 'exam_drill', label: '10:00–11:30 • RASENGAN Live-Coding Drill (90 Min.)' },
+            { cid: 'impis', dur: 30, timeRange: '11:30–12:00', taskKind: 'self_study', label: '11:30–12:00 • IMPIS Portfolio & Abgaben (30 Min.)' },
+            { cid: 'bub', dur: 60, timeRange: '16:30–17:30', taskKind: 'self_study', label: '16:30–17:30 • BuB Drittversuch Intensiv (60 Min.)' },
+            { cid: 'se', dur: 60, timeRange: '17:30–18:30', taskKind: 'lecture_recap', label: '17:30–18:30 • SE & IT-Recht im Selbststudium (60 Min.)' }
           ]
         },
-        6: {
-          campusInfo: '🏡 Vorlesungsfrei — Samstag Klausur- & Praxis-Tag',
-          mode: 'Wochenend-Power (3,5 h): 90m ProWi + 60m SQL/DBS + 60m KLR-Rechnen',
-          slots: [
-            { cid: 'prowi', dur: 90, taskKind: 'exam_drill', label: '10-ECTS Klausur- & Programmier-Simulation (90 Min.)' },
-            { cid: 'dbs', dur: 60, taskKind: 'exam_drill', label: 'SQL-Abfragen & Normalisierungs-Training (60 Min.)' },
-            { cid: 'klr', dur: 60, taskKind: 'exam_drill', label: 'KLR Rechenaufgaben: BAB, Kalkulation & DB (60 Min.)' }
-          ]
-        },
-        0: {
-          campusInfo: '🏡 Vorlesungsfrei — Sonntag 2.-Sem.-Module & Wochen-Finish',
-          mode: `Sonntags-Runde (3,0 h): DIA + BuB + Fokus-Booster (${weakestCourse.short})`,
-          slots: [
-            { cid: 'dia', dur: 60, taskKind: 'exam_drill', label: 'DIA Klausurtraining: DWH, OLAP & Data Mining (60 Min.)' },
-            { cid: 'bub', dur: 60, taskKind: 'exam_drill', label: 'BuB HGB-Bewertung & Jahresabschluss-Training (60 Min.)' },
-            { cid: weakestCourse.id, dur: 60, taskKind: 'booster', label: `Wochen-Booster für ${weakestCourse.short} (60 Min.)` }
-          ]
-        }
+        6: isPerDayWE
+          ? {
+              campusInfo: '🔥 Samstag WE-Power (4,0h) • Flexibel um Job/Gym gelegt',
+              windowShort: '4,0h flexibel',
+              mode: 'Samstags-Power (4,0h): 90m ProWi + 60m BuB + 45m DBS + 45m KLR',
+              slots: [
+                { cid: 'prowi', dur: 90, timeRange: 'Block 1 (90m)', taskKind: 'exam_drill', label: '90 Min. • 10-ECTS Live-Coding Simulation' },
+                { cid: 'bub', dur: 60, timeRange: 'Block 2 (60m)', taskKind: 'exam_drill', label: '60 Min. • BuB Drittversuch & T-Konten' },
+                { cid: 'dbs', dur: 45, timeRange: 'Block 3 (45m)', taskKind: 'exam_drill', label: '45 Min. • SQL & Normalisierung' },
+                { cid: 'klr', dur: 45, timeRange: 'Block 4 (45m)', taskKind: 'exam_drill', label: '45 Min. • KLR Rechenaufgaben' }
+              ]
+            }
+          : {
+              campusInfo: '💼 Samstag (Arbeit möglich) • ⚡ Kompakt-Pflicht: 1,5h (Teil der 4,5h WE-Zeit)',
+              windowShort: '1,5h nach Arbeit',
+              mode: 'Samstag kompakt (1,5h): 60m ProWi-Drill + 30m BuB-Routine',
+              slots: [
+                { cid: 'prowi', dur: 60, timeRange: 'Nach Arbeit (60m)', taskKind: 'exam_drill', label: '60 Min. • RASENGAN Kompakt-Drill' },
+                { cid: 'bub', dur: 30, timeRange: 'Nach Arbeit (30m)', taskKind: 'self_study', label: '30 Min. • BuB Spickblatt & 3 Fälle' }
+              ]
+            },
+        0: isPerDayWE
+          ? {
+              campusInfo: '🔥 Sonntag WE-Power (4,5h) • Komplette Wochen-Dominanz',
+              windowShort: '4,5h flexibel',
+              mode: 'Sonntags-Power (4,5h): 120m ProWi + 90m BuB + 60m DIA/Wochen-Check',
+              slots: [
+                { cid: 'prowi', dur: 120, timeRange: 'Block 1 (2,0h)', taskKind: 'exam_drill', label: '120 Min. • 10-ECTS Probeklausur auf Zeit' },
+                { cid: 'bub', dur: 90, timeRange: 'Block 2 (1,5h)', taskKind: 'exam_drill', label: '90 Min. • BuB Drittversuch Komplett-Durchlauf' },
+                { cid: 'dia', dur: 60, timeRange: 'Block 3 (1,0h)', taskKind: 'self_study', label: '60 Min. • DIA-Skripte & Wochen-Check' }
+              ]
+            }
+          : {
+              campusInfo: '🏡 Sonntag Fokus-Tag • ⚡ 3,0h (macht mit Sa die 4,5h WE-Zeit voll!)',
+              windowShort: '3,0h flexibel',
+              mode: 'Sonntags-Block (3,0h): 90m ProWi + 60m BuB + 30m DIA/Wochen-Check',
+              slots: [
+                { cid: 'prowi', dur: 90, timeRange: 'Sonntag Block 1 (90m)', taskKind: 'exam_drill', label: '90 Min. • 10-ECTS Simulation auf Zeit' },
+                { cid: 'bub', dur: 60, timeRange: 'Sonntag Block 2 (60m)', taskKind: 'exam_drill', label: '60 Min. • BuB Drittversuch & T-Konten' },
+                { cid: 'dia', dur: 30, timeRange: 'Sonntag Block 3 (30m)', taskKind: 'self_study', label: '30 Min. • DIA & Kurama-Wochencheck' }
+              ]
+            }
       };
 
-      const dayCfg = timetableAlignedPlan[dow];
-      const details = dayCfg.slots.map((slot, slotIdx) => {
+      // Phase 2 (from 22.12.2026 onwards): Exam phase using Ahmad's exact same time windows!
+      const phase2Plan = {
+        1: {
+          campusInfo: '🎓 Klausurenphase • ⚡ Lernfenster: 12:00–17:30 (4,5h netto)',
+          windowShort: '12:00–17:30',
+          mode: 'Montags-Klausursprint (4,5h): 90m BuB + 90m ProWi + 90m KLR',
+          slots: [
+            { cid: 'bub', dur: 90, timeRange: '12:00–13:30', taskKind: 'exam_drill', label: '12:00–13:30 • BuB Drittversuch Probeklausur (90 Min.)' },
+            { cid: 'prowi', dur: 90, timeRange: '14:00–15:30', taskKind: 'exam_drill', label: '14:00–15:30 • ProWi Schriftl. Klausurtraining (90 Min.)' },
+            { cid: 'klr', dur: 90, timeRange: '16:00–17:30', taskKind: 'exam_drill', label: '16:00–17:30 • KLR Rechen-Simulation (90 Min.)' }
+          ]
+        },
+        2: {
+          campusInfo: '🎓 Klausurenphase • ⚡ Lernfenster: 16:00–18:00 & 21:00–22:00 (3,0h)',
+          windowShort: '16–18 & 21–22',
+          mode: 'Dienstags-Takt (3,0h): 60m KLR + 60m ITMR • 21–22 BuB',
+          slots: [
+            { cid: 'klr', dur: 60, timeRange: '16:00–17:00', taskKind: 'exam_drill', label: '16:00–17:00 • KLR Altklausur-Rechnen (60 Min.)' },
+            { cid: 'itmr', dur: 60, timeRange: '17:00–18:00', taskKind: 'exam_drill', label: '17:00–18:00 • ITMR & BGB/DSGVO Fälle (60 Min.)' },
+            { cid: 'bub', dur: 60, timeRange: '21:00–22:00', taskKind: 'exam_drill', label: '21:00–22:00 • BuB Drittversuch Routine (60 Min.)' }
+          ]
+        },
+        3: {
+          campusInfo: shortWed
+            ? '🔁 Mi-Woche A • ⚡ Lernfenster: 16:00–18:00 (2,0h)'
+            : '🔁 Mi-Woche B • ⚡ Lernfenster: 21:00–23:00 (2,0h)',
+          windowShort: shortWed ? 'Mi-A: 16:00–18:00' : 'Mi-B: 21:00–23:00',
+          mode: 'Mittwochs-Block (2,0h): 60m DBS SQL/Normalisierung + 60m BuB',
+          slots: [
+            { cid: 'dbs', dur: 60, timeRange: shortWed ? '16:00–17:00' : '21:00–22:00', taskKind: 'exam_drill', label: (shortWed ? '16:00–17:00' : '21:00–22:00') + ' • DBS Altklausuren & SQL (60 Min.)' },
+            { cid: 'bub', dur: 60, timeRange: shortWed ? '17:00–18:00' : '22:00–23:00', taskKind: 'exam_drill', label: (shortWed ? '17:00–18:00' : '22:00–23:00') + ' • BuB HGB & Bewertung (60 Min.)' }
+          ]
+        },
+        4: {
+          campusInfo: '🎓 Klausurenphase • ⚡ Lernfenster: 18:00–20:00 (oder 20:00–22:00, 2,0h)',
+          windowShort: '18–20 / 20–22',
+          mode: 'Donnerstags-Block (2,0h): 60m PEM + 60m IMPIS',
+          slots: [
+            { cid: 'pem', dur: 60, timeRange: '18:00–19:00 (alt. 20:00–21:00)', taskKind: 'exam_drill', label: '18:00–19:00 / 20:00–21:00 • PEM Fallstudien (60 Min.)' },
+            { cid: 'impis', dur: 60, timeRange: '19:00–20:00 (alt. 21:00–22:00)', taskKind: 'exam_drill', label: '19:00–20:00 / 21:00–22:00 • IMPIS Klausur-Fälle (60 Min.)' }
+          ]
+        },
+        5: {
+          campusInfo: '🏠 Freitags-Double • ⚡ bis 12:00 (2h) & ab 16:30 (2h) = 4,0h',
+          windowShort: 'bis 12 & ab 16:30',
+          mode: 'Freitags-Klausurmix (4,0h): SE + ITMR + BuB + DIA',
+          slots: [
+            { cid: 'se', dur: 60, timeRange: '10:00–11:00', taskKind: 'exam_drill', label: '10:00–11:00 • SE-WI3 UML & Testen (60 Min.)' },
+            { cid: 'itmr', dur: 60, timeRange: '11:00–12:00', taskKind: 'exam_drill', label: '11:00–12:00 • IT-Recht & Governance (60 Min.)' },
+            { cid: 'bub', dur: 60, timeRange: '16:30–17:30', taskKind: 'exam_drill', label: '16:30–17:30 • BuB Drittversuch auf Zeit (60 Min.)' },
+            { cid: 'dia', dur: 60, timeRange: '17:30–18:30', taskKind: 'exam_drill', label: '17:30–18:30 • DIA DWH, OLAP & Data Mining (60 Min.)' }
+          ]
+        },
+        6: isPerDayWE
+          ? {
+              campusInfo: '🔥 Samstag Klausur-Power (4,0h)',
+              windowShort: '4,0h flexibel',
+              mode: 'Samstag (4,0h): 90m BuB + 90m DBS + 60m KLR',
+              slots: [
+                { cid: 'bub', dur: 90, timeRange: 'Block 1 (90m)', taskKind: 'exam_drill', label: '90 Min. • BuB Probeklausur' },
+                { cid: 'dbs', dur: 90, timeRange: 'Block 2 (90m)', taskKind: 'exam_drill', label: '90 Min. • DBS Probeklausur' },
+                { cid: 'klr', dur: 60, timeRange: 'Block 3 (60m)', taskKind: 'exam_drill', label: '60 Min. • KLR Probeklausur' }
+              ]
+            }
+          : {
+              campusInfo: '💼 Samstag kompakt (1,5h — Teil der 4,5h WE-Zeit)',
+              windowShort: '1,5h nach Arbeit',
+              mode: 'Samstag kompakt (1,5h): 60m BuB + 30m KLR/DBS',
+              slots: [
+                { cid: 'bub', dur: 60, timeRange: 'Nach Arbeit (60m)', taskKind: 'exam_drill', label: '60 Min. • BuB Drittversuch' },
+                { cid: 'dbs', dur: 30, timeRange: 'Nach Arbeit (30m)', taskKind: 'exam_drill', label: '30 Min. • DBS SQL-Check' }
+              ]
+            },
+        0: isPerDayWE
+          ? {
+              campusInfo: '🔥 Sonntag Klausur-Power (4,5h)',
+              windowShort: '4,5h flexibel',
+              mode: 'Sonntag (4,5h): 90m DIA + 90m ProWi + 90m SE/IMPIS',
+              slots: [
+                { cid: 'dia', dur: 90, timeRange: 'Block 1 (90m)', taskKind: 'exam_drill', label: '90 Min. • DIA Probeklausur' },
+                { cid: 'prowi', dur: 90, timeRange: 'Block 2 (90m)', taskKind: 'exam_drill', label: '90 Min. • ProWi Schriftl. Klausur' },
+                { cid: 'se', dur: 90, timeRange: 'Block 3 (90m)', taskKind: 'exam_drill', label: '90 Min. • SE & IMPIS Generalprobe' }
+              ]
+            }
+          : {
+              campusInfo: '🏡 Sonntag Fokus-Tag (3,0h — macht 4,5h WE-Zeit voll!)',
+              windowShort: '3,0h flexibel',
+              mode: 'Sonntag (3,0h): 90m DIA + 90m BuB/ProWi',
+              slots: [
+                { cid: 'dia', dur: 90, timeRange: 'Sonntag Block 1 (90m)', taskKind: 'exam_drill', label: '90 Min. • DIA Probeklausur' },
+                { cid: 'bub', dur: 90, timeRange: 'Sonntag Block 2 (90m)', taskKind: 'exam_drill', label: '90 Min. • BuB Drittversuch Generalprobe' }
+              ]
+            }
+      };
+
+      const dayCfg = (isPhase1 ? phase1Plan : phase2Plan)[dow];
+
+      // Check if we have concrete hand-crafted Kurama missions for this exact date
+      let concreteMissions = KURAMA_DAILY_MISSIONS[dateISO] || null;
+      if (concreteMissions && !Array.isArray(concreteMissions)) {
+        concreteMissions = isPerDayWE ? concreteMissions.per_day : concreteMissions.combined;
+      }
+
+      const activeSlots = concreteMissions || dayCfg.slots;
+      const totalMinutes = activeSlots.reduce((sum, s) => sum + (s.dur || 60), 0);
+
+      const details = activeSlots.map((slot, slotIdx) => {
         const course = COURSES.find(c => c.id === slot.cid) || COURSES[0];
         const uncompleted = course.topics
           .map((t, idx) => ({ t, idx }))
           .filter(x => !state.completedTopics[`${slot.cid}:${x.idx}`]);
 
         let chosenTopic;
-        if (uncompleted.length > 0) {
+        if (slot.title) {
+          chosenTopic = slot.title;
+        } else if (uncompleted.length > 0) {
           chosenTopic = uncompleted[(weekNum + dow + slotIdx) % uncompleted.length].t;
         } else {
           chosenTopic = course.topics[(weekNum + dow) % course.topics.length] + ' (Klausur-Wiederholung)';
@@ -5664,9 +5990,11 @@ Gegeben:
         return {
           course,
           topic: chosenTopic,
+          isExactMission: !!slot.title,
+          timeRange: slot.timeRange || '',
           vw,
           durationMin: slot.dur,
-          taskKind: slot.taskKind,
+          taskKind: slot.taskKind || 'deep_work',
           slotLabel: slot.label
         };
       });
@@ -5675,9 +6003,13 @@ Gegeben:
         dow,
         weekNum,
         vw,
+        isPhase1,
+        shortWed,
+        totalMinutes,
+        windowShort: dayCfg.windowShort,
         campusInfo: dayCfg.campusInfo,
         mode: dayCfg.mode,
-        courses: dayCfg.slots.map(s => s.cid),
+        courses: activeSlots.map(s => s.cid),
         details
       };
     }
@@ -5689,22 +6021,25 @@ Gegeben:
       const sched = getDynamicScheduleForDate(dateISO);
       const todos = [];
 
-      sched.details.forEach(({ course, topic, vw, durationMin, taskKind, slotLabel }, idx) => {
+      sched.details.forEach(({ course, topic, isExactMission, timeRange, vw, durationMin, taskKind, slotLabel }, idx) => {
         let titleText = '';
-        if (taskKind === 'lecture_recap') {
-          titleText = `${course.name}: Heutige Vorlesungs-Zusammenfassung (VW ${vw}) lesen & „${topic}“ sichern`;
+        if (isExactMission) {
+          titleText = topic;
+        } else if (taskKind === 'lecture_recap') {
+          titleText = `${course.name}: Vorlesung/Skript (VW ${vw}) & „${topic}“ sichern`;
         } else if (taskKind === 'deep_work') {
-          titleText = `${course.name}: 10-ECTS Fokusblock zu „${topic}“ + Code-Übung schreiben`;
+          titleText = `${course.name}: Fokusblock zu „${topic}“ + Praxis-Übung`;
         } else if (taskKind === 'exam_drill') {
-          titleText = `${course.name}: Altklausur-/Probeaufgaben zu „${topic}“ rechnen`;
+          titleText = `${course.name}: Klausur-/Live-Coding-Drill zu „${topic}“`;
         } else {
-          titleText = `${course.name}: Skript/Moodle (VW ${vw}) & Aufgaben zu „${topic}“ durcharbeiten`;
+          titleText = `${course.name}: Intensiv-Training zu „${topic}“`;
         }
 
         todos.push({
           id: `${dateISO}-${course.id}-${idx + 1}`,
           courseId: course.id,
           title: titleText,
+          timeRange: timeRange || '',
           type: slotLabel,
           durationMin: durationMin || course.defaultBlockMin || 60,
           done: false
@@ -5717,6 +6052,7 @@ Gegeben:
     }
 
     function renderDailyPlan() {
+      updatePlanModeBadges();
       const d = new Date(selectedDate + 'T12:00:00');
       const sched = getDynamicScheduleForDate(selectedDate);
 
@@ -5728,8 +6064,9 @@ Gegeben:
       });
 
       const isToday = selectedDate === getTodayISO();
+      const dayHoursStr = formatHoursDE(sched.totalMinutes);
       document.getElementById('currentDateLabel').textContent =
-        (isToday ? '🟢 HEUTE — ' : '📆 ') + `${dateFormatted} (KW ${sched.weekNum} • Vorlesungswoche ${sched.vw})`;
+        (isToday ? '🟢 HEUTE — ' : '📆 ') + `${dateFormatted} • Ziel: ${dayHoursStr} h (KW ${sched.weekNum} • VW ${sched.vw})`;
 
       document.getElementById('dailyFocusLabel').textContent =
         `${sched.campusInfo}  —  ${sched.mode}`;
@@ -5738,12 +6075,35 @@ Gegeben:
       const container = document.getElementById('todoListContainer');
       container.innerHTML = '';
 
+      // Show fixed deadline alert banner at top of day if one exists for selectedDate
+      const dayDeadlines = KURAMA_FIXED_DEADLINES[selectedDate] || [];
+      dayDeadlines.forEach(dl => {
+        const alertRow = document.createElement('div');
+        alertRow.className = 'todo-item';
+        alertRow.style.borderColor = dl.color;
+        alertRow.style.background = `${dl.color}1a`;
+        alertRow.innerHTML = `
+          <div style="font-size:1.15rem; line-height:1.2;">🚨</div>
+          <div class="todo-content">
+            <div class="todo-title" style="color:#fff;">${dl.title}</div>
+            <div class="todo-meta">
+              <span class="course-tag" style="background:${dl.color}; color:#fff;">${dl.tag}</span>
+              <span style="color:#e2e8f0;">${dl.sub}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(alertRow);
+      });
+
       let doneCount = 0;
       todos.forEach((item, index) => {
         if (item.done) doneCount++;
         const course = COURSES.find(c => c.id === item.courseId) || COURSES[0];
         const durMin = item.durationMin || 60;
         const mUrl = getCourseMoodleUrl(course);
+        const timeChip = item.timeRange
+          ? `<span class="course-tag" style="background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35);">⏰ ${item.timeRange}</span>`
+          : '';
 
         const row = document.createElement('div');
         row.className = 'todo-item' + (item.done ? ' done' : '');
@@ -5752,14 +6112,18 @@ Gegeben:
           <div class="todo-content">
             <div class="todo-title">${item.title}</div>
             <div class="todo-meta">
+              ${timeChip}
               <a class="course-tag" href="${mUrl}" target="_blank" rel="noopener" title="Direkt zum THA Moodle-Kurs ${course.name} öffnen" style="background:${course.color}22; color:${course.color}; border:1px solid ${course.color}55;">
                 ${course.short} (${course.prof}) ↗
               </a>
               <span>📌 ${item.type}</span>
               <select class="dur-select" onchange="changeTodoDuration('${selectedDate}', ${index}, this.value)">
+                <option value="15" ${durMin === 15 ? 'selected' : ''}>⏱️ 15 Min.</option>
                 <option value="30" ${durMin === 30 ? 'selected' : ''}>⏱️ 30 Min.</option>
+                <option value="45" ${durMin === 45 ? 'selected' : ''}>⏱️ 45 Min.</option>
                 <option value="60" ${durMin === 60 ? 'selected' : ''}>⏱️ 60 Min.</option>
                 <option value="90" ${durMin === 90 ? 'selected' : ''}>⏱️ 90 Min.</option>
+                <option value="120" ${durMin === 120 ? 'selected' : ''}>⏱️ 120 Min.</option>
               </select>
             </div>
           </div>
@@ -5882,49 +6246,71 @@ Gegeben:
         return { course: c, min, pct: getCourseProgressPct(c) };
       });
 
-      // Update header weekly hours stat for current week
+      // Update header weekly hours stat for current week against Ahmad's exact target
       const currWkKey = `${new Date().getFullYear()}-W${getISOWeekNumber(new Date())}`;
       const currWeekData = state.weeklyLogs[currWkKey] || {};
       const currTotalMin = Object.values(currWeekData).reduce((a, b) => a + b, 0);
-      document.getElementById('weeklyHoursStat').textContent = `${(currTotalMin / 60).toFixed(1)} h`;
+      const targetWkMin = getWeeklyTargetMinutes();
+      const targetWkHrsStr = formatHoursDE(targetWkMin);
+      const currHrsStr = formatHoursDE(currTotalMin);
+      const wkTargetPct = Math.min(100, Math.round((totalMin / targetWkMin) * 100));
+      document.getElementById('weeklyHoursStat').textContent = `${currHrsStr} / ${targetWkHrsStr} h`;
 
       // Strengths
       const activeCourses = perCourse.filter(x => x.min > 0).sort((a, b) => b.min - a.min);
       const strengthsEl = document.getElementById('reportStrengths');
+      const progressBarHtml = `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px;">
+            <span>🎯 <strong>Wochenziel KW ${wkNum}:</strong> ${formatHoursDE(totalMin)} / ${targetWkHrsStr} h</span>
+            <strong style="color:${wkTargetPct >= 80 ? 'var(--success)' : 'var(--primary)'};">${wkTargetPct}%</strong>
+          </div>
+          <div style="height:8px; background:#0f172a; border-radius:99px; overflow:hidden; border:1px solid var(--border);">
+            <div style="width:${wkTargetPct}%; height:100%; background:linear-gradient(90deg, #f97316, #22c55e);"></div>
+          </div>
+        </div>
+      `;
       if (activeCourses.length === 0) {
-        strengthsEl.innerHTML = `<p style="color:var(--text-muted);">In KW ${wkNum} wurden noch keine Lernblöcke verbucht. Starte einfach den Fokus-Timer (bucht automatisch!) oder hake ein To-Do ab!</p>`;
+        strengthsEl.innerHTML = progressBarHtml + `<p style="color:var(--text-muted);">In KW ${wkNum} wurden noch keine Lernblöcke verbucht. Starte einfach den Fokus-Timer (bucht automatisch!) oder hake deinen nächsten Kurama-Tagesbefehl ab!</p>`;
       } else {
-        const topList = activeCourses.slice(0, 3).map(x => `<li><a href="${getCourseMoodleUrl(x.course)}" target="_blank" rel="noopener" class="moodle-direct-link" style="font-weight:700; color:${x.course.color};">${x.course.name} ↗</a>: ${x.min} Min. (${(x.min/60).toFixed(1)} h) trainiert – starker Einsatz!</li>`).join('');
-        strengthsEl.innerHTML = `
-          <div style="margin-bottom:6px;">🔥 <strong>Gesamtleistung in KW ${wkNum}:</strong> ${totalMin} Min. (${(totalMin/60).toFixed(1)} Stunden) fokussiertes Studium!</div>
+        const topList = activeCourses.slice(0, 3).map(x => `<li><a href="${getCourseMoodleUrl(x.course)}" target="_blank" rel="noopener" class="moodle-direct-link" style="font-weight:700; color:${x.course.color};">${x.course.name} ↗</a>: ${x.min} Min. (${formatHoursDE(x.min)} h) trainiert – starker Einsatz!</li>`).join('');
+        strengthsEl.innerHTML = progressBarHtml + `
+          <div style="margin-bottom:6px;">🔥 <strong>Bisher geschafft in KW ${wkNum}:</strong> ${totalMin} Min. (${formatHoursDE(totalMin)} h) fokussiertes Studium!</div>
           <ul style="margin-left:18px;">${topList}</ul>
         `;
       }
 
-      // Weaknesses / Needs Attention
+      // Weaknesses / Needs Attention (Prioritize ProWi + BuB Drittversuch before 21.12.!)
+      const isSprintPhase = getTodayISO() <= '2026-12-21';
+      const priorityTargets = isSprintPhase
+        ? { prowi: 570, bub: 360, klr: 60, se: 60, impis: 30, pem: 30, dia: 30, dbs: 30, itmr: 30 }
+        : { prowi: 180, bub: 300, klr: 150, dbs: 150, dia: 120, se: 120, itmr: 120, impis: 60, pem: 60 };
+
       const neglected = perCourse
-        .filter(x => x.min < 45)
-        .sort((a, b) => (a.pct - (a.course.ects === 10 ? 15 : 0)) - (b.pct - (b.course.ects === 10 ? 15 : 0)));
+        .filter(x => x.min < (priorityTargets[x.course.id] || 60))
+        .sort((a, b) => {
+          const boost = id => (isSprintPhase ? (id === 'prowi' ? -200 : id === 'bub' ? -150 : 0) : (id === 'bub' ? -120 : 0));
+          return (a.min / (priorityTargets[a.course.id] || 60) + boost(a.course.id)) - (b.min / (priorityTargets[b.course.id] || 60) + boost(b.course.id));
+        });
       const weakEl = document.getElementById('reportWeaknesses');
       if (neglected.length === 0) {
-        weakEl.innerHTML = `<p style="color:var(--success);">Wahnsinn, Ahmad! Du hast in KW ${wkNum} jedes einzelne deiner 9 Fächer abgedeckt. Weiter so!</p>`;
+        weakEl.innerHTML = `<p style="color:var(--success);">Wahnsinn, Ahmad! Du hast in KW ${wkNum} alle Wochenziele erreicht. Weiter so!</p>`;
       } else {
         const needList = neglected.slice(0, 3).map(x => {
-          const vwKey = `${x.course.id}:VW${selectedVW}`;
-          const slideHint = !state.moodleSlides[vwKey] ? ` (+ Moodle-Folien VW ${selectedVW} noch offen)` : '';
-          return `<li><a href="${getCourseMoodleUrl(x.course)}" target="_blank" rel="noopener" class="moodle-direct-link" style="font-weight:700; color:${x.course.color};">${x.course.name} (${x.course.ects} ECTS) ↗</a>: Erst ${x.min} Min. diese Woche • Gesamtstand ${x.pct}%${slideHint}</li>`;
+          const goalM = priorityTargets[x.course.id] || 60;
+          const badge = x.course.id === 'bub' ? ' 🚨 DRITTVERSUCH' : (x.course.id === 'prowi' ? ' 🔥 21.12.' : '');
+          return `<li><a href="${getCourseMoodleUrl(x.course)}" target="_blank" rel="noopener" class="moodle-direct-link" style="font-weight:700; color:${x.course.color};">${x.course.short}${badge} ↗</a>: ${x.min} / ${goalM} Min. (${formatHoursDE(goalM - x.min)} h noch offen)</li>`;
         }).join('');
         weakEl.innerHTML = `
-          <div style="margin-bottom:6px;">⚡ <strong>Kuramas Empfehlung für deine nächsten Blöcke:</strong></div>
+          <div style="margin-bottom:6px;">⚡ <strong>Kuramas Fokus-Priorität (${isSprintPhase ? '2-Boss-Sprint bis 21.12.' : 'Klausurenphase'}):</strong></div>
           <ul style="margin-left:18px;">${needList}</ul>
         `;
       }
 
       // Breakdown bars (clickable course name -> Moodle!)
       const breakdownEl = document.getElementById('reportCourseBreakdown');
-      const targetWeeklyMinPer5Ects = 120; // 2h per 5 ECTS, 4h for 10 ECTS
       breakdownEl.innerHTML = perCourse.map(({ course, min }) => {
-        const goalMin = course.ects === 10 ? 240 : targetWeeklyMinPer5Ects;
+        const goalMin = priorityTargets[course.id] || 60;
         const wPct = Math.min(100, Math.round((min / goalMin) * 100));
         return `
           <div style="display:flex; align-items:center; gap:10px;">
@@ -6134,8 +6520,10 @@ Gegeben:
       sunday.setDate(monday.getDate() + 6);
 
       const fmtShort = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+      const wkHrs = formatHoursDE(getWeeklyTargetMinutes());
+      const wedIsShort = isShortWednesday(formatDateISO(monday));
       document.getElementById('weekHeaderTitle').textContent =
-        `🗓️ Dein angepasster Wochen-Lernplan — KW ${weekNum} (${fmtShort(monday)} – ${fmtShort(sunday)}.${sunday.getFullYear()})`;
+        `🗓️ Dein Kurama-Wochenplan — KW ${weekNum} (${fmtShort(monday)} – ${fmtShort(sunday)}.${sunday.getFullYear()}) • 🎯 ${wkHrs} h (${wedIsShort ? 'Mi-Woche A: bis 15:30' : 'Mi-Woche B: bis 17:20'})`;
 
       const dayNames = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 
@@ -6146,16 +6534,25 @@ Gegeben:
         const isSelected = curISO === selectedDate;
         const isToday = curISO === getTodayISO();
         const sched = getDynamicScheduleForDate(curISO);
+        const dayHrs = formatHoursDE(sched.totalMinutes);
+        const dayDeadlines = KURAMA_FIXED_DEADLINES[curISO] || [];
 
         const col = document.createElement('div');
         col.className = 'day-col' + (isSelected ? ' active-day' : '');
         col.onclick = () => selectSpecificDate(curISO);
 
+        const dlHtml = dayDeadlines.map(dl => `
+          <div style="margin-bottom:6px; padding:4px 6px; border-radius:6px; background:${dl.color}25; border:1px solid ${dl.color}; font-size:0.71rem; font-weight:800; color:#fff;">
+            ${dl.badge}
+          </div>
+        `).join('');
+
         const itemsHtml = sched.details
-          .map(({ course, topic, durationMin }) => {
+          .map(({ course, topic, durationMin, timeRange }) => {
             const mUrl = getCourseMoodleUrl(course);
             return `
               <div style="margin-bottom:6px; padding:5px 7px; border-radius:6px; background:${course.color}18; border-left:3px solid ${course.color};">
+                <div style="font-size:0.67rem; color:var(--accent); font-weight:700;">⏰ ${timeRange || (durationMin + ' Min.')}</div>
                 <a href="${mUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="moodle-direct-link" title="Direkt zum Moodle-Kurs ${course.name} öffnen" style="font-weight:700; color:${course.color};">
                   ${course.short} (${durationMin}m) ↗
                 </a>
@@ -6166,9 +6563,10 @@ Gegeben:
           .join('');
 
         col.innerHTML = `
-          <h4>${dayNames[i]} (${fmtShort(cur)}) ${isToday ? '🟢' : ''}</h4>
+          <h4>${dayNames[i]} (${fmtShort(cur)}) ${isToday ? '🟢' : ''} <span style="float:right; color:var(--primary); font-size:0.78rem;">${dayHrs}h</span></h4>
           <div style="font-size:0.68rem; font-weight:700; color:var(--accent); margin-bottom:4px;">${sched.campusInfo}</div>
           <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:8px;">${sched.mode}</div>
+          ${dlHtml}
           ${itemsHtml}
         `;
         grid.appendChild(col);
@@ -6660,14 +7058,15 @@ Gegeben:
       const now = new Date();
       const diffMs = target - now;
       const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      const wkHrs = formatHoursDE(getWeeklyTargetMinutes());
       const el = document.getElementById('milestoneCountdownText');
       if (el) {
         if (days > 0) {
-          el.innerHTML = `⏳ Noch <strong>${days} Tage</strong> fokussierte Vorbereitung · Wir investieren täglich 4 Stunden!`;
+          el.innerHTML = `⏳ Noch <strong>${days} Tage</strong> bis zum Live-Coding · Dein Kurama-Kommandoplan: <strong>${wkHrs} h/Woche</strong> (ProWi + BuB Drittversuch)!`;
         } else if (days === 0) {
-          el.innerHTML = `🔥 <strong>HEUTE IST DER TAG!</strong> Strohmeier Zulassungstestat — Du bist bereit, Ahmad!`;
+          el.innerHTML = `🔥 <strong>HEUTE IST DER TAG!</strong> Strohmeier 10-ECTS Live-Coding — Du bist bereit, Ahmad!`;
         } else {
-          el.innerHTML = `✅ <strong>Meilenstein 21.12. gemeistert!</strong> Weiter geht's mit der Klausurphase.`;
+          el.innerHTML = `✅ <strong>Meilenstein 21.12. gemeistert!</strong> Weiter geht's mit der Klausurenphase (${wkHrs} h/Woche).`;
         }
       }
     }
@@ -6736,8 +7135,11 @@ Gegeben:
         // Check events on this day
         const lectures = LECTURE_SCHEDULE.filter(l => l.dow === (dow <= 5 ? dow : 0));
         const customEvents = (state.customCalEvents || []).filter(e => e.dateISO === curISO);
-        const isProgExam = curISO === '2026-12-21';
-        const isWorkDay = dow === 6; // Saturday is job day
+        const fixedDeadlines = KURAMA_FIXED_DEADLINES[curISO] || [];
+        const daySched = getDynamicScheduleForDate(curISO);
+        const dayHrsStr = formatHoursDE(daySched.totalMinutes);
+        const isFridaySelfStudy = dow === 5;
+        const isSatWorkMode = dow === 6 && state.weekendMode !== 'per_day';
 
         html += `
           <div class="apple-month-cell ${isSelected ? 'is-selected' : ''}" onclick="jumpToDate('${curISO}')">
@@ -6746,10 +7148,11 @@ Gegeben:
               ${isToday ? '<span style="font-size:0.65rem; color:#ef4444; font-weight:800;">HEUTE</span>' : ''}
             </div>
             <div class="apple-cell-events">
-              ${isProgExam ? '<div class="apple-event-chip chip-exam">🔥 21.12. Prog-Testat</div>' : ''}
-              ${isWorkDay ? '<div class="apple-event-chip chip-work">💼 Arbeitstag (Job)</div>' : ''}
-              ${dow <= 5 && lectures.length > 0 ? `<div class="apple-event-chip chip-lecture">🏫 ${lectures.length} Vorlesung${lectures.length > 1 ? 'en' : ''}</div>` : ''}
-              ${!isWorkDay ? '<div class="apple-event-chip chip-study">⚡ 4h-Lernblock</div>' : ''}
+              ${fixedDeadlines.map(dl => `<div class="apple-event-chip chip-exam">${dl.badge}</div>`).join('')}
+              ${isSatWorkMode ? '<div class="apple-event-chip chip-work">💼 Arbeit + 1,5h</div>' : ''}
+              ${dow <= 4 && lectures.length > 0 ? `<div class="apple-event-chip chip-lecture">🏫 ${dow === 3 ? (daySched.shortWed ? 'Mi-A (bis 15:30)' : 'Mi-B (bis 17:20)') : (lectures.length + ' Vorlesung' + (lectures.length > 1 ? 'en' : ''))}</div>` : ''}
+              ${isFridaySelfStudy ? '<div class="apple-event-chip chip-lecture" style="opacity:0.75;">🏠 Fr: Selbststudium</div>' : ''}
+              ${!isSatWorkMode ? `<div class="apple-event-chip chip-study">⚡ ${dayHrsStr}h (${daySched.windowShort})</div>` : ''}
               ${customEvents.map(e => `<div class="apple-event-chip chip-exam" title="${escapeHtml(e.note)}">📌 ${escapeHtml(e.note)}</div>`).join('')}
             </div>
           </div>
@@ -6798,15 +7201,16 @@ Gegeben:
 
       const lectures = LECTURE_SCHEDULE.filter(l => l.dow === (dow <= 5 ? dow : 0));
       const customEvents = (state.customCalEvents || []).filter(e => e.dateISO === selectedDate);
-      const isProgExam = selectedDate === '2026-12-21';
-      const isWorkDay = dow === 6;
+      const fixedDeadlines = KURAMA_FIXED_DEADLINES[selectedDate] || [];
+      const daySched = getDynamicScheduleForDate(selectedDate);
+      const dayHrsStr = formatHoursDE(daySched.totalMinutes);
 
       let html = `
         <div class="apple-agenda-header">
           <div>
             <div class="apple-agenda-date">${dateStr}</div>
             <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
-              ${isWorkDay ? '💼 <strong>Samstag Arbeitstag:</strong> Fokus auf Job & Geld verdienen (0h Uni).' : '⚡ <strong>4-Stunden-Meistertag:</strong> 4 strukturierte Power-Blöcke.'}
+              ${daySched.campusInfo} · <strong>Ziel: ${dayHrsStr} h</strong>
             </div>
           </div>
           ${isToday ? '<span class="auto-book-pill" style="background:#ef4444; color:#fff; font-weight:800;">HEUTE</span>' : ''}
@@ -6814,28 +7218,30 @@ Gegeben:
         <div class="apple-agenda-list">
       `;
 
-      // 1. Königstermin
-      if (isProgExam) {
+      // 1. Fixed Deadlines & Milestones (DBS Abnahme, IMPIS Frist, 21.12. ProWi, 18.01. Klausuren)
+      fixedDeadlines.forEach(dl => {
         html += `
-          <div class="apple-agenda-card" style="border-color:#ef4444; background:rgba(239,68,68,0.1);">
-            <div class="apple-agenda-stripe" style="background:#ef4444;"></div>
+          <div class="apple-agenda-card" style="border-color:${dl.color}; background:${dl.color}1a;">
+            <div class="apple-agenda-stripe" style="background:${dl.color};"></div>
             <div class="apple-agenda-body">
               <div>
-                <div class="apple-agenda-title" style="color:#fca5a5;">🔥 10-ECTS ZULASSUNGSTERMIN — Programmierung (Prof. Strohmeier)</div>
-                <div class="apple-agenda-sub">09:00 Uhr · Hörsaal M2.03 · Königsmeilenstein des Semesters!</div>
+                <div class="apple-agenda-title" style="color:#fff;">${dl.title}</div>
+                <div class="apple-agenda-sub">${dl.sub}</div>
               </div>
-              <span class="block-power-badge block-power-1" style="background:#ef4444; color:#fff;">KLAUSUR-TERMIN</span>
+              <span class="block-power-badge block-power-1" style="background:${dl.color}; color:#fff;">${dl.tag}</span>
             </div>
           </div>
         `;
-      }
+      });
 
-      // 2. Vorlesungen
+      // 2. Vorlesungen (with alternating Wednesday end time + Friday self-study note)
       if (lectures.length > 0) {
         lectures.forEach(lec => {
           const c = COURSES.find(x => x.id === lec.courseId) || COURSES[0];
+          const adjEnd = (lec.id === 'wed-dbs-ue') ? (daySched.shortWed ? '15:30' : '17:20') : lec.end;
+          const friNote = dow === 5 ? ' · 🏠 Keine Präsenz-VL (Selbststudium)' : '';
           html += `
-            <div class="apple-agenda-card">
+            <div class="apple-agenda-card" ${dow === 5 ? 'style="opacity:0.72;"' : ''}>
               <div class="apple-agenda-stripe" style="background:${c.color};"></div>
               <div class="apple-agenda-body">
                 <div>
@@ -6844,7 +7250,7 @@ Gegeben:
                     <span style="font-size:0.75rem; color:${c.color}; font-weight:700;">(${c.short})</span>
                   </div>
                   <div class="apple-agenda-sub">
-                    ⏰ ${lec.start} – ${lec.end} Uhr · 📍 Raum ${lec.room} · ${lec.kind}
+                    ⏰ ${lec.start} – ${adjEnd} Uhr · 📍 Raum ${lec.room} · ${lec.kind}${friNote}
                   </div>
                 </div>
                 <a href="${getCourseMoodleUrl(c)}" target="_blank" rel="noopener" class="btn-primary" style="padding:5px 12px; font-size:0.78rem; text-decoration:none;">
@@ -6856,67 +7262,22 @@ Gegeben:
         });
       }
 
-      // 3. 4-Hour Study Blocks (If not pure work day)
-      if (!isWorkDay) {
+      // 3. Ahmad's Real Kurama Study Blocks for this Day
+      daySched.details.forEach((item, idx) => {
+        const badgeCls = 'block-power-' + ((idx % 4) + 1);
         html += `
           <div class="apple-agenda-card">
-            <div class="apple-agenda-stripe" style="background:#38bdf8;"></div>
+            <div class="apple-agenda-stripe" style="background:${item.course.color};"></div>
             <div class="apple-agenda-body">
               <div>
-                <div class="apple-agenda-title">⚡ Block 1: Java / ProWi (Strohmeier 10 ECTS)</div>
-                <div class="apple-agenda-sub">90 Min. Deep Work · RASENGAN-Missionen für den 21.12.</div>
+                <div class="apple-agenda-title">⚡ ${item.timeRange ? item.timeRange + ' — ' : ''}${item.course.short}: ${escapeHtml(item.topic)}</div>
+                <div class="apple-agenda-sub">${item.slotLabel} · ${item.course.prof}</div>
               </div>
-              <span class="block-power-badge block-power-1">90 Min.</span>
-            </div>
-          </div>
-
-          <div class="apple-agenda-card">
-            <div class="apple-agenda-stripe" style="background:#a855f7;"></div>
-            <div class="apple-agenda-body">
-              <div>
-                <div class="apple-agenda-title">⚡ Block 2: Pflicht-Abgaben (IMPIS / DBS / DIA)</div>
-                <div class="apple-agenda-sub">60 Min. Portfolio & Praktika · Punkte sichern mit Kurama</div>
-              </div>
-              <span class="block-power-badge block-power-2">60 Min.</span>
-            </div>
-          </div>
-
-          <div class="apple-agenda-card">
-            <div class="apple-agenda-stripe" style="background:#22c55e;"></div>
-            <div class="apple-agenda-body">
-              <div>
-                <div class="apple-agenda-title">⚡ Block 3: Rechnen & Klausurfälle (BuB / KLR / SQL)</div>
-                <div class="apple-agenda-sub">60 Min. Praxis · Buchungssätze & Berechnungen festigen</div>
-              </div>
-              <span class="block-power-badge block-power-3">60 Min.</span>
-            </div>
-          </div>
-
-          <div class="apple-agenda-card">
-            <div class="apple-agenda-stripe" style="background:#f97316;"></div>
-            <div class="apple-agenda-body">
-              <div>
-                <div class="apple-agenda-title">⚡ Block 4: Cockpit-Check & Feierabend</div>
-                <div class="apple-agenda-sub">30 Min. Stand sichern · Danach verdienter Feierabend!</div>
-              </div>
-              <span class="block-power-badge block-power-4">30 Min.</span>
+              <span class="block-power-badge ${badgeCls}">${item.durationMin} Min.</span>
             </div>
           </div>
         `;
-      } else {
-        html += `
-          <div class="apple-agenda-card" style="border-color:#f59e0b; background:rgba(245,158,11,0.08);">
-            <div class="apple-agenda-stripe" style="background:#f59e0b;"></div>
-            <div class="apple-agenda-body">
-              <div>
-                <div class="apple-agenda-title" style="color:#fcd34d;">💼 Ganztägiger Arbeitstag</div>
-                <div class="apple-agenda-sub">Voller Fokus auf die Arbeit & Geld verdienen · 0 Stunden Uni · Kopf komplett abschalten!</div>
-              </div>
-              <span class="block-power-badge" style="background:rgba(245,158,11,0.25); color:#fcd34d;">JOB-TAG</span>
-            </div>
-          </div>
-        `;
-      }
+      });
 
       // 4. Custom Events
       customEvents.forEach(e => {
@@ -6940,6 +7301,11 @@ Gegeben:
 
     function renderCalendar() {
       updateMilestoneCountdown();
+      const liveBanner = document.getElementById('calendarLiveBanner');
+      if (liveBanner) {
+        const todaySched = getDynamicScheduleForDate(getTodayISO());
+        liveBanner.innerHTML = `<span>🦊 <strong>Heute (${formatHoursDE(todaySched.totalMinutes)}h Ziel):</strong> ${todaySched.campusInfo} · ${todaySched.mode}</span>`;
+      }
 
       if (calViewMode === 'month') {
         renderAppleMonthView();
@@ -6991,7 +7357,9 @@ Gegeben:
         const dow = i + 1; // 1=Mo .. 7=So
         const isToday = curISO === todayISO;
         const isSelected = curISO === selectedDate;
-        const isWorkDay = dow === 6;
+        const daySched = getDynamicScheduleForDate(curISO);
+        const dayHrsStr = formatHoursDE(daySched.totalMinutes);
+        const fixedDeadlines = KURAMA_FIXED_DEADLINES[curISO] || [];
 
         const lectures = LECTURE_SCHEDULE.filter(l => l.dow === (dow <= 5 ? dow : 0));
         const customForDay = (state.customCalEvents || []).filter(ev => ev.dateISO === curISO);
@@ -7005,19 +7373,21 @@ Gegeben:
 
         const eventsHtml = lectures.map(lec => {
           const c = COURSES.find(x => x.id === lec.courseId) || COURSES[0];
-          const mUrl = getCourseMoodleUrl(c);
+          const adjEnd = (lec.id === 'wed-dbs-ue') ? (daySched.shortWed ? '15:30' : '17:20') : lec.end;
+          const friTag = dow === 5 ? ' (Selbststudium)' : '';
           return `
-            <div class="cal-event-card" style="border-left-color:${c.color}; margin-bottom:6px;">
-              <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${lec.start}–${lec.end}</div>
+            <div class="cal-event-card" style="border-left-color:${c.color}; margin-bottom:6px; ${dow === 5 ? 'opacity:0.65;' : ''}">
+              <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${lec.start}–${adjEnd}${friTag}</div>
               <div style="font-weight:700; font-size:0.83rem; color:${c.color};">${lec.title}</div>
               <div style="font-size:0.73rem; color:var(--text-muted);">📍 Raum ${lec.room}</div>
             </div>
           `;
         }).join('');
 
-        const studyBlockHtml = isWorkDay
-          ? `<div class="apple-event-chip chip-work" style="margin-top:6px;">💼 Ganztags Arbeit</div>`
-          : `<div class="apple-event-chip chip-study" style="margin-top:6px;">⚡ 4.0h Power-Block</div>`;
+        const isSatCompact = dow === 6 && state.weekendMode !== 'per_day';
+        const studyBlockHtml = isSatCompact
+          ? `<div class="apple-event-chip chip-work" style="margin-top:6px;">💼 Arbeit + 1,5h Pflicht</div>`
+          : `<div class="apple-event-chip chip-study" style="margin-top:6px;">⚡ ${dayHrsStr}h (${daySched.windowShort})</div>`;
 
         col.innerHTML = `
           <div class="cal-day-header" style="cursor:pointer;">
@@ -7027,11 +7397,16 @@ Gegeben:
             </div>
             ${isToday ? '<span class="apple-day-num is-today" style="width:22px; height:22px; font-size:0.75rem;">H</span>' : ''}
           </div>
+          ${fixedDeadlines.map(dl => `<div class="apple-event-chip chip-exam" style="margin-top:6px;">${dl.badge}</div>`).join('')}
           ${studyBlockHtml}
           <div style="margin-top:8px;">${eventsHtml}</div>
           ${customForDay.map(ev => `<div class="apple-event-chip chip-exam" style="margin-top:4px;">📌 ${escapeHtml(ev.note)}</div>`).join('')}
         `;
         grid.appendChild(col);
+      }
+      if (banner) {
+        const todaySched = getDynamicScheduleForDate(todayISO);
+        banner.innerHTML = `<span>🦊 <strong>Heute (${formatHoursDE(todaySched.totalMinutes)}h Ziel):</strong> ${todaySched.campusInfo} · ${todaySched.mode}</span>`;
       }
     }
 
@@ -8925,7 +9300,7 @@ ${s.md}
 
       addChatMessage(
         'kurama',
-        '🦊 KURAMA FOLIEN-BIBLIOTHEK AKTIV, Ahmad!\n• 📚 Alle 60 aktuellen Moodle-Folien aus „Desktop\\Vorlesungsfolien“ sind in 30 ausführlichen THA-Lernskripten (BuB, DBS, DIA, IMPIS, ITMR, KLR, PEM) zusammengefasst!\n• ❓ Interaktiver Skript-Tutor: Frag mich direkt in jeder Karte oder beim Vollbild-Lesen zu jedem Begriff, Rechenweg oder Klausurtipp!\n• 🗓️ Das ungenaue Tages-Schätz-Update ist entfernt – sobald du neue Folien herunterlädst, sag mir einfach Bescheid und ich ergänze den jeweiligen Kurs-Ordner!'
+        '🦊 KURAMA-KOMMANDOPLAN AKTIV, Ahmad!\n• ⏰ Deine exakten Lernfenster sind gespeichert: Mo 12:00–17:30 (4,5h) · Di 16–18 & 21–22 (3h) · Mi Wechsel A/B (16–18 / 21–23, 2h) · Do ab 18/20 (2h) · Fr bis 12 & ab 16:30 (4h) · WE 4,5h gesamt (20h/Woche) oder per 1-Klick 4–4,5h/Tag (24h/Woche)!\n• 🔥 2-Boss-Fokus bis 21.12.: ProWi 10-ECTS Live-Coding + BuB Drittversuch + alle echten Fristen (02.12. DBS Abnahme, 07.12. IMPIS Abgabe).\n• 📱 Alles synchronisiert automatisch zwischen PC, Handy & Tablet!'
       );
 
       document.addEventListener('keydown', ev => {
