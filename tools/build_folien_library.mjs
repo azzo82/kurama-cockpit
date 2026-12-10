@@ -136,6 +136,7 @@ if (fs.existsSync(SRC)) {
         title: meta.titel || file.replace(/\.md$/, ''),
         sources: meta.quellen || '',
         pages: parseInt(meta.seiten, 10) || 0,
+        pdfFile: meta.pdfFile || meta.pdf || '',
         file: `zusammenfassungen/${kurs}/${file}`,
         words,
         updated: fs.statSync(path.join(dir, file)).mtime.toISOString().slice(0, 10),

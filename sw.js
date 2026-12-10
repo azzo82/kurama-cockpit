@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kurama-cockpit-v14';
+const CACHE_NAME = 'kurama-cockpit-v15';
 const ASSETS = [
   './',
   './index.html',
